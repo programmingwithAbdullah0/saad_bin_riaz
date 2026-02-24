@@ -2,9 +2,11 @@
 {% load static %}
 
 {% block title %}
-About
+About - Projects | Saad Bin Riaz
 {% endblock title %}
+
 {% block head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="{% static 'about.css' %}">
 {% endblock head %}
 {% block body %}
@@ -18,54 +20,137 @@ About
 
     <!-- Hospital Management System -->
     <div class="project-card">
-        <h3>Hospital Management System</h3>
+        <div class="project-header">
+            <i class="fas fa-hospital project-icon"></i>
+            <h3>Hospital Management System</h3>
+        </div>
         <p>A Python desktop application to manage patient records, appointments, and billing using a database.</p>
         <p><strong>Tech:</strong> Python, Tkinter, SQLite</p>
-        <a href="https://github.com/SaadRiaz99/Hospital" target="_blank">GitHub</a>
+        <div class="project-links">
+            <a href="https://github.com/SaadRiaz99/Hospital" target="_blank" class="btn-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+            <button onclick="shareProject('Hospital Management System', 'https://github.com/SaadRiaz99/Hospital')" class="btn-share">
+                <i class="fas fa-share-alt"></i> Share
+            </button>
+        </div>
     </div>
 
     <!-- ATM Simulation -->
     <div class="project-card">
-        <h3>ATM Card Simulation</h3>
+        <div class="project-header">
+            <i class="fas fa-credit-card project-icon"></i>
+            <h3>ATM Card Simulation</h3>
+        </div>
         <p>Simulates ATM transactions including PIN verification, balance check, deposit, and withdrawal.</p>
         <p><strong>Tech:</strong> Python</p>
-        <a href="https://github.com/SaadRiaz99/Atm" target="_blank">GitHub</a>
+        <div class="project-links">
+            <a href="https://github.com/SaadRiaz99/Atm" target="_blank" class="btn-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+            <button onclick="shareProject('ATM Card Simulation', 'https://github.com/SaadRiaz99/Atm')" class="btn-share">
+                <i class="fas fa-share-alt"></i> Share
+            </button>
+        </div>
     </div>
 
     <!-- Python Games -->
     <div class="project-card">
-        <h3>Python Games Collection</h3>
+        <div class="project-header">
+            <i class="fas fa-gamepad project-icon"></i>
+            <h3>Python Games Collection</h3>
+        </div>
         <p>A collection of mini games built in Python to practice logic building and OOP concepts.</p>
         <p><strong>Tech:</strong> Python</p>
-        <a href="https://github.com/SaadRiaz99/Python-Games" target="_blank">GitHub</a>
+        <div class="project-links">
+            <a href="https://github.com/SaadRiaz99/Python-Games" target="_blank" class="btn-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+            <button onclick="shareProject('Python Games Collection', 'https://github.com/SaadRiaz99/Python-Games')" class="btn-share">
+                <i class="fas fa-share-alt"></i> Share
+            </button>
+        </div>
     </div>
 
     <!-- SQL Practice Project -->
     <div class="project-card">
-        <h3>SQL Practice System</h3>
+        <div class="project-header">
+            <i class="fas fa-database project-icon"></i>
+            <h3>SQL Practice System</h3>
+        </div>
         <p>Database-driven project demonstrating CRUD operations and SQL queries integration with Python.</p>
         <p><strong>Tech:</strong> Python, SQLite</p>
-        <a href="https://github.com/SaadRiaz99/Sql" target="_blank">GitHub</a>
+        <div class="project-links">
+            <a href="https://github.com/SaadRiaz99/Sql" target="_blank" class="btn-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+            <button onclick="shareProject('SQL Practice System', 'https://github.com/SaadRiaz99/Sql')" class="btn-share">
+                <i class="fas fa-share-alt"></i> Share
+            </button>
+        </div>
     </div>
 
     <!-- Netflix Clone -->
     <div class="project-card">
-        <h3>Netflix UI Clone</h3>
+        <div class="project-header">
+            <i class="fas fa-film project-icon"></i>
+            <h3>Netflix UI Clone</h3>
+        </div>
         <p>A front-end clone of Netflix homepage for practicing responsive design and layout.</p>
         <p><strong>Tech:</strong> HTML, CSS</p>
-        <a href="https://github.com/SaadRiaz99/Netflixpractices" target="_blank">GitHub</a>
+        <div class="project-links">
+            <a href="https://github.com/SaadRiaz99/Netflixpractices" target="_blank" class="btn-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+            <button onclick="shareProject('Netflix UI Clone', 'https://github.com/SaadRiaz99/Netflixpractices')" class="btn-share">
+                <i class="fas fa-share-alt"></i> Share
+            </button>
+        </div>
     </div>
 
     <!-- Mini AI Agent -->
     <div class="project-card">
-        <h3>Mini AI Agent</h3>
+        <div class="project-header">
+            <i class="fas fa-robot project-icon"></i>
+            <h3>Mini AI Agent</h3>
+        </div>
         <p>A simple AI-based Python project exploring automation and smart command handling.</p>
         <p><strong>Tech:</strong> Python</p>
-        <a href="https://github.com/SaadRiaz99/Mini_Agent" target="_blank">GitHub</a>
+        <div class="project-links">
+            <a href="https://github.com/SaadRiaz99/Mini_Agent" target="_blank" class="btn-github">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+            <button onclick="shareProject('Mini AI Agent', 'https://github.com/SaadRiaz99/Mini_Agent')" class="btn-share">
+                <i class="fas fa-share-alt"></i> Share
+            </button>
+        </div>
     </div>
 
 </div>
 
 </section>
+
+{% block extra_js %}
+<script>
+function shareProject(title, url) {
+    if (navigator.share) {
+        navigator.share({
+            title: title,
+            text: 'Check out this project: ' + title,
+            url: url
+        }).then(() => {
+            console.log('Shared successfully');
+        }).catch((error) => {
+            console.log('Error sharing:', error);
+        });
+    } else {
+        // Fallback: copy to clipboard
+        navigator.clipboard.writeText(url).then(() => {
+            alert('Link copied to clipboard!');
+        });
+    }
+}
+</script>
+{% endblock extra_js %}
 {% endblock body %}
 

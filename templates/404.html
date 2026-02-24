@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+404 - Page Not Found
+{% endblock title %}
+
+{% block head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    .error-container {
+        text-align: center;
+        padding: 80px 20px;
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #020617, #0f172a);
+        color: #e5e7eb;
+    }
+
+    .error-code {
+        font-size: 120px;
+        font-weight: bold;
+        color: #38bdf8;
+        text-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+        margin-bottom: 20px;
+    }
+
+    .error-title {
+        font-size: 32px;
+        margin-bottom: 15px;
+        color: #e5e7eb;
+    }
+
+    .error-message {
+        font-size: 18px;
+        color: #94a3b8;
+        margin-bottom: 30px;
+        max-width: 500px;
+    }
+
+    .error-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 30px;
+        background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+        color: #020617;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+    }
+
+    .error-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(56, 189, 248, 0.4);
+    }
+
+    .error-icon {
+        font-size: 60px;
+        color: #38bdf8;
+        margin-bottom: 30px;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .error-code {
+            font-size: 80px;
+        }
+
+        .error-title {
+            font-size: 24px;
+        }
+
+        .error-message {
+            font-size: 14px;
+        }
+    }
+</style>
+{% endblock head %}
+
+{% block body %}
+<div class="error-container">
+    <div class="error-icon">
+        <i class="fas fa-ghost"></i>
+    </div>
+    <div class="error-code">404</div>
+    <h1 class="error-title">Page Not Found</h1>
+    <p class="error-message">
+        Oops! The page you're looking for doesn't exist or has been moved. 
+        Let's get you back on track.
+    </p>
+    <a href="/home.html" class="error-btn">
+        <i class="fas fa-home"></i> Go Back Home
+    </a>
+</div>
+{% endblock body %}

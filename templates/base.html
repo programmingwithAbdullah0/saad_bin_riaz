@@ -6,8 +6,24 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{% block title %}Portfolio{% endblock title %}</title>
 
+        <!-- SEO Meta Tags -->
+        <meta name="description" content="Saad Bin Riaz - Aspiring AI Engineer, Python Developer, Django Enthusiast. Portfolio showcasing projects in AI, Machine Learning, and Web Development.">
+        <meta name="keywords" content="Saad Bin Riaz, AI Engineer, Python Developer, Django, Machine Learning, Portfolio, Karachi, Pakistan">
+        <meta name="author" content="Saad Bin Riaz">
+        
+        <!-- Open Graph / Social Media -->
+        <meta property="og:title" content="Saad Bin Riaz - AI Engineer Portfolio">
+        <meta property="og:description" content="Aspiring AI Engineer specializing in Python, Django, and Machine Learning.">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://saadriaz.com">
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+
         <!-- Bootstrap CSS -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         <!-- Custom CSS (overrides) -->
         <link rel="stylesheet" href="{% static 'navbar.css' %}">
         {% block head %}{% endblock head %}
@@ -18,21 +34,55 @@
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
-        <a class="navbar-brand" href="#">Saad Riaz</a>
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-code"></i> Saad Riaz
+        </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link" href="/home.html">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="/skill.html">Skills</a></li>
-                <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/home.html">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/about.html">
+                        <i class="fas fa-user"></i> About
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/skill.html">
+                        <i class="fas fa-bolt"></i> Skills
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/contact.html">
+                        <i class="fas fa-envelope"></i> Contact
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn-resume-nav" href="{% static 'resume/Saad_Bin_Riaz_Resume.pdf' %}" download>
+                        <i class="fas fa-download"></i> Resume
+                    </a>
+                </li>
             </ul>
         </div>
     </div>
 </nav>
+
+<!-- Messages -->
+{% if messages %}
+<div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
 
 <main class="container my-4">
 {% block body %}

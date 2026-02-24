@@ -2,45 +2,117 @@
 {% load static %}
 
 {% block title %}
-Skills
+Contact - Saad Bin Riaz
 {% endblock title %}
 
 {% block head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="{% static 'contact.css' %}">
 {% endblock head %}
+
 {% block body %}
-
-
 <section class="contact-section">
-  <div class="container">
-    <h2>Get in Touch</h2>
-    <p>
-      I'm always open to discussing new projects, ideas, or opportunities.
-      Feel free to message me!
-    </p>
-
-    <div class="contact-wrapper">
-      
-      <form class="contact-form">
-        <input type="text" placeholder="Your Name" required>
-        <input type="email" placeholder="Your Email" required>
-        <textarea rows="5" placeholder="Your Message" required></textarea>
-        <button type="submit">Send Message</button>
-      </form>
-
-      
-      <div class="contact-info">
-        <h3>Contact Info</h3>
-        <p><strong>Email:</strong> malik.saad.riaz.96@gmail.com</p>
-        <p><strong>Location:</strong> Karachi,Pakistan</p>
-
-        <div class="social-links">
-          <a href="https://github.com/SaadRiaz99">GitHub</a>
-          <a href="https://www.linkedin.com/in/saad-bin-riaz-56b802374/">LinkedIn</a>
-          <p>Whatsapp-(+92314-1088892)</p>
+    <div class="container">
+        <!-- Header -->
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <p>Have a question or want to work together? I'd love to hear from you!</p>
         </div>
-      </div>
+
+        <div class="contact-wrapper">
+            <!-- Contact Form -->
+            <div class="contact-form-container">
+                <h3>Send Me a Message</h3>
+                <form class="contact-form" method="POST" action="{% url 'contact' %}">
+                    {% csrf_token %}
+                    
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject"><i class="fas fa-tag"></i> Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Project Inquiry" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message"><i class="fas fa-comment"></i> Message</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info-container">
+                <h3>Contact Information</h3>
+                <p class="info-description">Feel free to reach out through any of the following channels:</p>
+
+                <div class="info-items">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-details">
+                            <h4>Email</h4>
+                            <p>malik.saad.riaz.96@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-details">
+                            <h4>Location</h4>
+                            <p>Karachi, Pakistan</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="info-details">
+                            <h4>WhatsApp</h4>
+                            <p>+92 314 1088892</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Links -->
+                <div class="social-section">
+                    <h4>Connect With Me</h4>
+                    <div class="social-links">
+                        <a href="https://github.com/SaadRiaz99" target="_blank" class="social-link github">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/saad-bin-riaz-56b802374/" target="_blank" class="social-link linkedin">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Availability Status -->
+                <div class="availability">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span>Available for opportunities</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
 </section>
 {% endblock body %}

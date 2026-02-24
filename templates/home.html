@@ -2,10 +2,11 @@
 {% load static %}
 
 {% block title %}
-Home
+Home - Saad Bin Riaz
 {% endblock title %}
 
 {% block head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="{% static 'homepage.css' %}">
 {% endblock head %}
 
@@ -29,11 +30,14 @@ Home
         <div class="btn-group">
             <a href="/about.html" class="btn">About Me</a>
             <a href="/about.html" class="btn btn-outline">Projects</a>
+            <a href="{% static 'resume/Saad_Bin_Riaz_Resume.pdf' %}" class="btn btn-resume" download>
+                <i class="fas fa-download"></i> Download Resume
+            </a>
         </div>
     </div>
 
     <div class="home-right">
-        <img src="{% static '/photos/progile.jpg' %}" alt="Profile" class="profile">
+        <img src="{% static '/photos/progile.jpg' %}" alt="Saad Bin Riaz Profile" class="profile">
     </div>
 </section>
 {% endblock body %}
