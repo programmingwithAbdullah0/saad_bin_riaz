@@ -62,19 +62,19 @@ nav ul li a.btn-resume-nav:hover {
     nav {
         padding: 15px 20px;
     }
-    
+
     nav .logo {
         font-size: 18px;
     }
-    
+
     nav ul {
         gap: 15px;
     }
-    
+
     nav ul li a {
         font-size: 14px;
     }
-    
+
     nav ul li a.btn-resume-nav {
         padding: 6px 14px;
         font-size: 13px;

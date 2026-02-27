@@ -15,12 +15,11 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path , include
-from app import views as app_views
+from django.urls import path, include
 
 handler404 = 'app.views.custom_404'
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('' , include("app.urls"))
+    path('', include("app.urls")),
 ]

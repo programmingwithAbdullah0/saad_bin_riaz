@@ -21,15 +21,15 @@ Home - Saad Bin Riaz
         <p>
             I study <strong>Artificial Intelligence</strong> at
             <strong>Sindh Madressatul Islam University (SMIU)</strong>.
-            I’m passionate about AI, programming, and building real-world projects.
+            I'm passionate about AI, programming, and building real-world projects.
             <br><br>
             Currently learning:
             <strong>Python, JavaScript, Django & AI Fundamentals</strong>
         </p>
 
         <div class="btn-group">
-            <a href="/about.html" class="btn">About Me</a>
-            <a href="/about.html" class="btn btn-outline">Projects</a>
+            <a href="{% url 'about' %}" class="btn">About Me</a>
+            <a href="{% url 'about' %}" class="btn btn-outline">Projects</a>
             <a href="{% static 'resume/Saad_Bin_Riaz_Resume.pdf' %}" class="btn btn-resume" download>
                 <i class="fas fa-download"></i> Download Resume
             </a>
@@ -37,7 +37,7 @@ Home - Saad Bin Riaz
     </div>
 
     <div class="home-right">
-        <img src="{% static '/photos/progile.jpg' %}" alt="Saad Bin Riaz Profile" class="profile">
+        <img src="{% static 'photos/progile.jpg' %}" alt="Saad Bin Riaz Profile" class="profile">
     </div>
 </section>
 {% endblock body %}
